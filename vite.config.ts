@@ -22,8 +22,8 @@ export default defineConfig({
         scope: basePath,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f8fafc',
-        theme_color: '#0f766e',
+        background_color: '#070B14',
+        theme_color: '#070B14',
         icons: [
           {
             src: `${basePath}icons/icon-192.png`,

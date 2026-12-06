@@ -30,7 +30,7 @@ A fast, personal, mobile-first **Expense Tracker PWA** designed primarily for An
 |---|---|
 | Framework | React `^19.3.1` + TypeScript (`^7.0.2`) |
 | Bundler | Vite `^8.4.1` (`base: './'` for root & GitHub Pages compatibility) |
-| Styling | Tailwind CSS `^4.3.5` (`@tailwindcss/vite`) + `lucide-react` |
+| Styling | Tailwind CSS `^4.3.5` (`@tailwindcss/vite`) + `lucide-react` (**Midnight Night Mode — Indigo** theme `#070B14` / `#11182A` with Indigo/Violet accents) |
 | PWA / Offline | `vite-plugin-pwa` `^2.0.0` (Workbox `generateSW`, `autoUpdate`, `standalone`) |
 | Local Storage | `IndexedDB` via `idb` `^8.0.4` (`spendlog-db`) |
 | Cloud Sync | Private GitHub Gist (`spendlog-expenses.json`) via GitHub REST API (no Supabase/backend required) |

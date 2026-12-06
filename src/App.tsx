@@ -305,19 +305,19 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100/80 pb-24">
+    <div className="min-h-screen bg-[#070B14] pb-24 text-slate-100">
       {/* Compact Sticky App Bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0D1322]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-md items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-[0_0_16px_rgba(99,102,241,0.4)]">
               <Wallet className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-bold leading-tight text-slate-900">
+              <h1 className="text-base font-bold leading-tight text-white">
                 SpendLog
               </h1>
-              <p className="text-[11px] text-slate-500">Personal Expense Tracker</p>
+              <p className="text-[11px] text-slate-400">Personal Expense Tracker</p>
             </div>
           </div>
 
@@ -328,10 +328,10 @@ export function App() {
                 onClick={() => void runSync()}
                 disabled={isSyncing}
                 aria-label="Sync with GitHub Gist"
-                className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 active:scale-95"
+                className="flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 active:scale-95"
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 text-teal-600 ${
+                  className={`h-3.5 w-3.5 text-indigo-300 ${
                     isSyncing ? 'animate-spin' : ''
                   }`}
                 />
@@ -341,12 +341,12 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('history')}
-                className="flex items-center gap-1 rounded-xl bg-slate-100 px-2.5 py-1.5 text-[11px] font-medium text-slate-600"
+                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-300"
               >
                 {isOnline ? (
-                  <Cloud className="h-3.5 w-3.5 text-slate-400" />
+                  <Cloud className="h-3.5 w-3.5 text-indigo-400" />
                 ) : (
-                  <CloudOff className="h-3.5 w-3.5 text-amber-500" />
+                  <CloudOff className="h-3.5 w-3.5 text-amber-400" />
                 )}
                 <span>{isOnline ? 'Local' : 'Offline'}</span>
               </button>
@@ -358,7 +358,7 @@ export function App() {
       {/* Main Content */}
       <main className="mx-auto max-w-md px-3.5 pt-4">
         {!isLoaded ? (
-          <div className="rounded-2xl bg-white p-8 text-center text-sm text-slate-500 shadow-xs">
+          <div className="rounded-3xl border border-white/10 bg-[#11182A] p-8 text-center text-sm text-slate-400">
             Loading your expenses...
           </div>
         ) : (
@@ -412,13 +412,13 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md">
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#0D1322]/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-md grid-cols-3">
           <button
             type="button"
             onClick={() => setActiveTab('daily')}
             className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold transition ${
-              activeTab === 'daily' ? 'text-teal-700' : 'text-slate-500'
+              activeTab === 'daily' ? 'text-indigo-400' : 'text-slate-400'
             }`}
           >
             <CalendarCheck className="h-5 w-5" />
@@ -429,7 +429,7 @@ export function App() {
             type="button"
             onClick={() => setActiveTab('monthly')}
             className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold transition ${
-              activeTab === 'monthly' ? 'text-teal-700' : 'text-slate-500'
+              activeTab === 'monthly' ? 'text-indigo-400' : 'text-slate-400'
             }`}
           >
             <CalendarDays className="h-5 w-5" />
@@ -440,7 +440,7 @@ export function App() {
             type="button"
             onClick={() => setActiveTab('history')}
             className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold transition ${
-              activeTab === 'history' ? 'text-teal-700' : 'text-slate-500'
+              activeTab === 'history' ? 'text-indigo-400' : 'text-slate-400'
             }`}
           >
             <History className="h-5 w-5" />

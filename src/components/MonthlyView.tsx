@@ -165,13 +165,13 @@ export function MonthlyView({
   return (
     <div className="space-y-4">
       {/* Month Switcher */}
-      <section className="rounded-2xl bg-white p-3 shadow-xs ring-1 ring-slate-200/80">
+      <section className="rounded-2xl border border-white/10 bg-[#11182A] p-3">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectMonth(shiftMonthKey(selectedMonth, -1))}
             aria-label="Previous month"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 active:scale-95 active:bg-white/10"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -180,9 +180,9 @@ export function MonthlyView({
             <button
               type="button"
               onClick={openMonthPicker}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 ring-1 ring-slate-200"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#090D18] px-3 py-2.5 text-sm font-semibold text-white active:bg-white/5"
             >
-              <CalendarDays className="h-4 w-4 text-teal-600" />
+              <CalendarDays className="h-4 w-4 text-indigo-400" />
               <span>{formatMonthLabel(selectedMonth)}</span>
             </button>
             <input
@@ -201,7 +201,7 @@ export function MonthlyView({
             type="button"
             onClick={() => onSelectMonth(shiftMonthKey(selectedMonth, 1))}
             aria-label="Next month"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 active:scale-95 active:bg-white/10"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -209,10 +209,10 @@ export function MonthlyView({
       </section>
 
       {/* Month Hero Total */}
-      <section className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 p-4 text-white shadow-sm">
+      <section className="rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-indigo-950 via-[#151833] to-[#0B1020] p-4 text-white shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
               {formatMonthLabel(selectedMonth)} Total
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-2">
@@ -223,8 +223,8 @@ export function MonthlyView({
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                     monthDiff <= 0
-                      ? 'bg-emerald-500/20 text-emerald-200'
-                      : 'bg-amber-500/20 text-amber-200'
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : 'bg-amber-500/20 text-amber-300'
                   }`}
                 >
                   {monthDiff <= 0 ? (
@@ -241,8 +241,11 @@ export function MonthlyView({
               )}
             </div>
             {rentTotal > 0 && (
-              <p className="mt-1 text-xs text-teal-200">
-                Excl. Rent: <span className="font-semibold tabular-nums">{formatINR(monthTotal - rentTotal)}</span>
+              <p className="mt-1 text-xs text-indigo-200">
+                Excl. Rent:{' '}
+                <span className="font-semibold tabular-nums">
+                  {formatINR(monthTotal - rentTotal)}
+                </span>
               </p>
             )}
           </div>
@@ -253,7 +256,7 @@ export function MonthlyView({
               setBudgetDraft(monthlyBudget ? String(monthlyBudget) : '');
               setEditingBudget((v) => !v);
             }}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-white/15"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-white/15"
           >
             <Pencil className="h-3 w-3" />
             {monthlyBudget ? 'Budget' : 'Set Budget'}
@@ -263,7 +266,7 @@ export function MonthlyView({
         {editingBudget && (
           <form
             onSubmit={handleSaveBudgetSubmit}
-            className="mt-3 flex items-center gap-1.5 rounded-xl bg-white/10 p-2"
+            className="mt-3 flex items-center gap-1.5 rounded-2xl border border-white/10 bg-[#090D18]/80 p-2"
           >
             <input
               type="number"
@@ -272,11 +275,11 @@ export function MonthlyView({
               value={budgetDraft}
               onChange={(e) => setBudgetDraft(e.target.value)}
               placeholder="Monthly budget (₹), blank to clear"
-              className="flex-1 rounded-lg bg-slate-900/60 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none"
+              className="flex-1 rounded-xl bg-[#11182A] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-lg bg-teal-500 px-2.5 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1 rounded-xl bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white"
             >
               <Check className="h-3.5 w-3.5" />
               Save
@@ -292,18 +295,18 @@ export function MonthlyView({
                   ? `${formatINR(budgetRemaining)} left of ${formatINR(monthlyBudget)}`
                   : `Over budget by ${formatINR(Math.abs(budgetRemaining))}`}
               </span>
-              <span className="font-semibold tabular-nums text-slate-200">
+              <span className="font-semibold tabular-nums text-indigo-200">
                 {Math.round((monthTotal / monthlyBudget) * 100)}%
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
               <div
                 className={`h-full rounded-full transition-all ${
                   monthTotal > monthlyBudget
                     ? 'bg-rose-400'
                     : budgetPercent >= 80
                       ? 'bg-amber-400'
-                      : 'bg-emerald-400'
+                      : 'bg-indigo-400'
                 }`}
                 style={{ width: `${Math.max(budgetPercent, monthTotal > 0 ? 4 : 0)}%` }}
               />
@@ -311,29 +314,29 @@ export function MonthlyView({
           </div>
         )}
 
-        <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-white/10 p-2.5 text-center">
+        <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-white/5 bg-black/25 p-2.5 text-center">
           <div className="min-w-0">
-            <p className="text-[10px] uppercase text-slate-300">Top Spend</p>
-            <p className="truncate text-sm font-bold">
+            <p className="text-[10px] uppercase text-slate-400">Top Spend</p>
+            <p className="truncate text-sm font-bold text-white">
               {topCategory ? topCategory.category : '—'}
             </p>
-            <p className="text-[10px] text-slate-300 tabular-nums">
+            <p className="text-[10px] text-slate-400 tabular-nums">
               {topCategory ? `${formatINR(topCategory.total)} (${topCategory.percent}%)` : 'No data'}
             </p>
           </div>
           <div>
-            <p className="text-[10px] uppercase text-slate-300">Active Avg</p>
-            <p className="text-sm font-bold tabular-nums">{formatINR(avgPerActiveDay)}</p>
-            <p className="text-[10px] text-slate-300">
+            <p className="text-[10px] uppercase text-slate-400">Active Avg</p>
+            <p className="text-sm font-bold text-white tabular-nums">{formatINR(avgPerActiveDay)}</p>
+            <p className="text-[10px] text-slate-400">
               {dailyGroups.length} day{dailyGroups.length === 1 ? '' : 's'}
             </p>
           </div>
           <div>
-            <p className="text-[10px] uppercase text-slate-300">Peak Day</p>
-            <p className="text-sm font-bold tabular-nums">
+            <p className="text-[10px] uppercase text-slate-400">Peak Day</p>
+            <p className="text-sm font-bold text-white tabular-nums">
               {highestDay ? formatINR(highestDay.total) : '₹0'}
             </p>
-            <p className="text-[10px] text-slate-300">
+            <p className="text-[10px] text-slate-400">
               {highestDay ? formatShortDate(highestDay.date) : '—'}
             </p>
           </div>
@@ -341,7 +344,7 @@ export function MonthlyView({
       </section>
 
       {/* View Mode Selector */}
-      <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-200/70 p-1">
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-[#11182A] p-1">
         {(
           [
             ['days', 'Day-by-Day'],
@@ -353,8 +356,8 @@ export function MonthlyView({
             key={id}
             type="button"
             onClick={() => setSubTab(id)}
-            className={`rounded-lg py-2 text-xs font-semibold transition ${
-              subTab === id ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600'
+            className={`rounded-xl py-2 text-xs font-semibold transition ${
+              subTab === id ? 'bg-[#1C2742] text-indigo-300 shadow-xs' : 'text-slate-400'
             }`}
           >
             {label}
@@ -366,8 +369,8 @@ export function MonthlyView({
       {subTab === 'days' && (
         <section className="space-y-2">
           {dailyGroups.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-center">
-              <p className="text-sm font-medium text-slate-600">
+            <div className="rounded-2xl border border-dashed border-white/15 bg-[#11182A]/60 p-6 text-center">
+              <p className="text-sm font-medium text-slate-300">
                 No expenses recorded in {formatMonthLabel(selectedMonth)}.
               </p>
             </div>
@@ -377,25 +380,25 @@ export function MonthlyView({
               return (
                 <div
                   key={group.date}
-                  className="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-slate-200/80"
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-[#11182A]"
                 >
                   <button
                     type="button"
                     onClick={() =>
                       setExpandedDate(isExpanded ? null : group.date)
                     }
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left active:bg-slate-50"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left active:bg-white/5"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-white">
                         {formatShortDate(group.date)}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-400">
                         {group.items.length} item{group.items.length === 1 ? '' : 's'}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-bold text-teal-700 tabular-nums">
+                      <span className="text-base font-bold text-indigo-400 tabular-nums">
                         {formatINR(group.total)}
                       </span>
                       {isExpanded ? (
@@ -407,15 +410,15 @@ export function MonthlyView({
                   </button>
 
                   {isExpanded && (
-                    <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-2.5">
+                    <div className="border-t border-white/10 bg-[#090D18]/80 px-4 py-2.5">
                       <ul className="space-y-1.5">
                         {group.items.map((item) => (
                           <li
                             key={item.id}
-                            className="flex items-center justify-between text-xs text-slate-700"
+                            className="flex items-center justify-between text-xs text-slate-300"
                           >
                             <span className="truncate pr-2">{item.title}</span>
-                            <span className="shrink-0 font-semibold tabular-nums">
+                            <span className="shrink-0 font-semibold text-white tabular-nums">
                               {formatINR(item.amount)}
                             </span>
                           </li>
@@ -424,7 +427,7 @@ export function MonthlyView({
                       <button
                         type="button"
                         onClick={() => onJumpToDate(group.date)}
-                        className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700"
+                        className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-300"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         Open / Edit this day
@@ -439,7 +442,7 @@ export function MonthlyView({
       )}
 
       {subTab === 'calendar' && (
-        <section className="rounded-2xl bg-white p-3.5 shadow-xs ring-1 ring-slate-200/80">
+        <section className="rounded-2xl border border-white/10 bg-[#11182A] p-3.5">
           <div className="mb-2 grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
               <div key={d} className="py-1">
@@ -449,7 +452,7 @@ export function MonthlyView({
           </div>
           <div className="grid grid-cols-7 gap-1">
             {Array.from({ length: firstWeekday }).map((_, idx) => (
-              <div key={`empty-${idx}`} className="h-14 rounded-lg bg-slate-50/50" />
+              <div key={`empty-${idx}`} className="h-14 rounded-lg bg-[#090D18]/40" />
             ))}
             {Array.from({ length: daysInMonth }).map((_, idx) => {
               const dayNum = idx + 1;
@@ -464,23 +467,23 @@ export function MonthlyView({
                   onClick={() => onJumpToDate(dateKey)}
                   className={`flex h-14 flex-col items-center justify-between rounded-xl border p-1 text-center transition active:scale-95 ${
                     info
-                      ? 'border-teal-200 bg-teal-50/70'
-                      : 'border-slate-100 bg-white'
-                  } ${isToday ? 'ring-2 ring-teal-600' : ''}`}
+                      ? 'border-indigo-400/30 bg-indigo-500/15'
+                      : 'border-white/5 bg-[#090D18]/70'
+                  } ${isToday ? 'ring-2 ring-indigo-400' : ''}`}
                 >
                   <span
                     className={`text-[11px] font-semibold ${
-                      isToday ? 'text-teal-700' : 'text-slate-700'
+                      isToday ? 'text-indigo-300' : 'text-slate-300'
                     }`}
                   >
                     {dayNum}
                   </span>
                   {info ? (
-                    <span className="max-w-full truncate text-[10px] font-bold text-teal-800 tabular-nums">
+                    <span className="max-w-full truncate text-[10px] font-bold text-indigo-300 tabular-nums">
                       ₹{Math.round(info.total)}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-slate-300">-</span>
+                    <span className="text-[10px] text-slate-600">-</span>
                   )}
                 </button>
               );
@@ -493,9 +496,9 @@ export function MonthlyView({
       )}
 
       {subTab === 'categories' && (
-        <section className="rounded-2xl bg-white p-4 shadow-xs ring-1 ring-slate-200/80">
+        <section className="rounded-2xl border border-white/10 bg-[#11182A] p-4">
           {categoryTotals.length === 0 ? (
-            <p className="py-4 text-center text-sm text-slate-500">
+            <p className="py-4 text-center text-sm text-slate-400">
               No category data for {formatMonthLabel(selectedMonth)}.
             </p>
           ) : (
@@ -505,15 +508,15 @@ export function MonthlyView({
                 return (
                   <div key={category} className="space-y-1">
                     <div className="flex items-center justify-between text-xs font-medium">
-                      <span className="text-slate-700">
+                      <span className="text-slate-200">
                         {category}{' '}
                         <span className="text-slate-400">({percent}%)</span>
                       </span>
-                      <span className="font-bold text-slate-900 tabular-nums">
+                      <span className="font-bold text-white tabular-nums">
                         {formatINR(total)}
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
                       <div
                         className={`h-full rounded-full ${style.bar}`}
                         style={{ width: `${Math.max(percent, 4)}%` }}

@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+}
+
 @layer base {
   html,
   body {
+    background-color: #070B14;
+    color: #f1f5f9;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: contain;
   }

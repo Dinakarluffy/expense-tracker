@@ -289,13 +289,13 @@ export function DailyView({
   return (
     <div className="space-y-4">
       {/* Date Navigation & Picker */}
-      <section className="rounded-2xl bg-white p-3 shadow-xs ring-1 ring-slate-200/80">
+      <section className="rounded-2xl border border-white/10 bg-[#11182A] p-3">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectDate(shiftDateKey(selectedDate, -1))}
             aria-label="Previous day"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 active:scale-95 active:bg-slate-200"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 active:scale-95 active:bg-white/10"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -304,9 +304,9 @@ export function DailyView({
             <button
               type="button"
               onClick={openNativeDatePicker}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 ring-1 ring-slate-200 active:bg-slate-100"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#090D18] px-3 py-2.5 text-sm font-semibold text-white active:bg-white/5"
             >
-              <Calendar className="h-4 w-4 text-teal-600" />
+              <Calendar className="h-4 w-4 text-indigo-400" />
               <span>{formatReadableDate(selectedDate)}</span>
             </button>
             <input
@@ -325,7 +325,7 @@ export function DailyView({
             type="button"
             onClick={() => onSelectDate(shiftDateKey(selectedDate, 1))}
             aria-label="Next day"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 active:scale-95 active:bg-slate-200"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 active:scale-95 active:bg-white/10"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -336,10 +336,10 @@ export function DailyView({
             <button
               type="button"
               onClick={() => onSelectDate(todayKey)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                 selectedDate === todayKey
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-indigo-500 text-white shadow-[0_2px_10px_rgba(99,102,241,0.35)]'
+                  : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
               Today
@@ -347,10 +347,10 @@ export function DailyView({
             <button
               type="button"
               onClick={() => onSelectDate(yesterdayKey)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                 selectedDate === yesterdayKey
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-indigo-500 text-white shadow-[0_2px_10px_rgba(99,102,241,0.35)]'
+                  : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >
               Yesterday
@@ -361,13 +361,13 @@ export function DailyView({
       </section>
 
       {/* Day & Month Total Hero Strip */}
-      <section className="rounded-2xl bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 p-4 text-white shadow-sm">
+      <section className="rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-indigo-950 via-[#181B3A] to-[#0E1326] p-4 text-white shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-teal-100">
+            <p className="text-xs font-medium uppercase tracking-wider text-indigo-200/80">
               Day Total • {dayExpenses.length} item{dayExpenses.length === 1 ? '' : 's'}
             </p>
-            <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
+            <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-white">
               {formatINR(dayTotal)}
             </p>
           </div>
@@ -375,26 +375,28 @@ export function DailyView({
           <button
             type="button"
             onClick={() => onOpenMonthly(selectedMonthKey)}
-            className="rounded-xl bg-white/15 px-3 py-2 text-right backdrop-blur-xs transition active:scale-95"
+            className="rounded-2xl border border-white/10 bg-white/8 px-3 py-2 text-right backdrop-blur-xs transition active:scale-95"
           >
-            <p className="text-[11px] font-medium text-teal-100">
+            <p className="text-[11px] font-medium text-slate-300">
               {formatMonthLabel(selectedMonthKey)}
             </p>
-            <p className="text-base font-bold tabular-nums">{formatINR(monthTotal)}</p>
+            <p className="text-base font-bold tabular-nums text-indigo-300">
+              {formatINR(monthTotal)}
+            </p>
           </button>
         </div>
       </section>
 
       {/* Feedback & Undo Toasts */}
       {undoItem && (
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs text-white shadow-sm">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/30 bg-[#1B243B] px-3.5 py-2.5 text-xs text-slate-100 shadow-sm">
           <span className="truncate">
             Deleted &ldquo;{undoItem.title}&rdquo; ({formatINR(undoItem.amount)})
           </span>
           <button
             type="button"
             onClick={() => void handleUndoDelete()}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-teal-500 px-2.5 py-1 font-semibold text-white active:scale-95"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-indigo-500 px-2.5 py-1 font-semibold text-white active:scale-95"
           >
             <RotateCcw className="h-3 w-3" />
             Undo
@@ -403,22 +405,22 @@ export function DailyView({
       )}
 
       {feedback && (
-        <div className="flex items-center justify-between rounded-xl bg-emerald-900 px-3.5 py-2.5 text-xs font-medium text-white shadow-sm">
+        <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-950/90 px-3.5 py-2.5 text-xs font-medium text-emerald-100 shadow-sm">
           <span>{feedback}</span>
-          <Check className="h-4 w-4 text-emerald-300" />
+          <Check className="h-4 w-4 text-emerald-400" />
         </div>
       )}
 
       {/* Entry Card */}
-      <section className="rounded-2xl bg-white p-3.5 shadow-xs ring-1 ring-slate-200/80">
-        <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
+      <section className="rounded-3xl border border-white/10 bg-[#11182A] p-3.5">
+        <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#090D18] p-1">
           <button
             type="button"
             onClick={() => setEntryMode('single')}
-            className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
+            className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition ${
               entryMode === 'single'
-                ? 'bg-white text-teal-700 shadow-xs'
-                : 'text-slate-600'
+                ? 'bg-[#1C2742] text-indigo-300 shadow-xs'
+                : 'text-slate-400'
             }`}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -427,10 +429,10 @@ export function DailyView({
           <button
             type="button"
             onClick={() => setEntryMode('quick')}
-            className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
+            className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition ${
               entryMode === 'quick'
-                ? 'bg-white text-teal-700 shadow-xs'
-                : 'text-slate-600'
+                ? 'bg-[#1C2742] text-indigo-300 shadow-xs'
+                : 'text-slate-400'
             }`}
           >
             <FileText className="h-3.5 w-3.5" />
@@ -455,7 +457,7 @@ export function DailyView({
                         setAmount(String(f.amount));
                         setManualCategory(f.category);
                       }}
-                      className="max-w-full truncate rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 active:scale-95"
+                      className="max-w-full truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-white/10 active:scale-95"
                     >
                       {f.title} · {formatINR(f.amount)}
                     </button>
@@ -466,7 +468,7 @@ export function DailyView({
 
             <div className="grid grid-cols-12 gap-2">
               <div className="col-span-7">
-                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                <label className="mb-1 block text-[11px] font-medium text-slate-400">
                   Item / Description
                 </label>
                 <input
@@ -476,12 +478,12 @@ export function DailyView({
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. bus ticket chennai"
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-2xl border border-white/10 bg-[#090D18] px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
                 />
               </div>
 
               <div className="col-span-5">
-                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                <label className="mb-1 block text-[11px] font-medium text-slate-400">
                   Amount (₹)
                 </label>
                 <input
@@ -493,16 +495,16 @@ export function DailyView({
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="220"
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-2xl border border-white/10 bg-[#090D18] px-3 py-2.5 text-sm font-semibold tabular-nums text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="text-[11px] font-medium text-slate-500">Category</span>
+                <span className="text-[11px] font-medium text-slate-400">Category</span>
                 {!manualCategory && title.trim() && (
-                  <span className="flex items-center gap-1 text-[11px] text-teal-600">
+                  <span className="flex items-center gap-1 text-[11px] text-indigo-300">
                     <Sparkles className="h-3 w-3" />
                     Auto: {activeCategory}
                   </span>
@@ -518,10 +520,10 @@ export function DailyView({
                       onClick={() =>
                         setManualCategory(manualCategory === cat ? null : cat)
                       }
-                      className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                      className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
                         selected
-                          ? 'border-teal-600 bg-teal-600 text-white'
-                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                          ? 'border-indigo-400 bg-indigo-500 text-white shadow-[0_2px_8px_rgba(99,102,241,0.35)]'
+                          : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                       }`}
                     >
                       {cat}
@@ -531,7 +533,7 @@ export function DailyView({
                 <button
                   type="button"
                   onClick={() => setShowCustomInput((v) => !v)}
-                  className="rounded-lg border border-dashed border-teal-400 bg-teal-50/50 px-2.5 py-1 text-xs font-medium text-teal-700 hover:bg-teal-50"
+                  className="rounded-full border border-dashed border-indigo-400/50 bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-500/20"
                 >
                   + Custom
                 </button>
@@ -550,13 +552,13 @@ export function DailyView({
                     }}
                     placeholder="e.g. Gifts, Gym, Parents"
                     maxLength={24}
-                    className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs focus:border-teal-500 focus:bg-white focus:outline-none"
+                    className="flex-1 rounded-xl border border-white/10 bg-[#090D18] px-2.5 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => void handleSaveCustomCategory()}
                     disabled={!customCategoryDraft.trim()}
-                    className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                    className="rounded-xl bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
                   >
                     Add
                   </button>
@@ -566,7 +568,7 @@ export function DailyView({
                       setShowCustomInput(false);
                       setCustomCategoryDraft('');
                     }}
-                    className="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs text-slate-600"
+                    className="rounded-xl bg-white/5 px-2.5 py-1.5 text-xs text-slate-300"
                   >
                     Cancel
                   </button>
@@ -577,7 +579,7 @@ export function DailyView({
             <button
               type="submit"
               disabled={isSaving || !title.trim() || !amount}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white shadow-xs transition active:scale-[0.99] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 py-3 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(99,102,241,0.35)] transition active:scale-[0.99] disabled:opacity-50"
             >
               <Plus className="h-4 w-4" />
               Add Expense
@@ -586,7 +588,7 @@ export function DailyView({
         ) : (
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-500">
+              <label className="mb-1 block text-[11px] font-medium text-slate-400">
                 Type or paste lines (supports date headers like <code>dec1</code> and{' '}
                 <code>item - amount</code>)
               </label>
@@ -597,18 +599,18 @@ export function DailyView({
                 placeholder={
                   'dec1\nbus ticket chennai - 220\nbus ticket kilambakkam - perugudi-40\nbed sheet cost - 449\nclips cost-49\nSnacks cost -20'
                 }
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-2xl border border-white/10 bg-[#090D18] p-3 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
               />
             </div>
 
             {quickText.trim() && (
-              <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <div className="rounded-2xl border border-white/10 bg-[#090D18] p-3">
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
                   <span>
                     {parsedQuick.items.length} item
                     {parsedQuick.items.length === 1 ? '' : 's'} detected
                   </span>
-                  <span className="text-teal-700 tabular-nums">
+                  <span className="text-indigo-300 tabular-nums">
                     Total: {formatINR(quickTotal)}
                   </span>
                 </div>
@@ -618,15 +620,15 @@ export function DailyView({
                     {parsedQuick.items.map((item) => (
                       <li
                         key={`${item.lineNumber}-${item.title}`}
-                        className="flex items-center justify-between gap-2 text-slate-600"
+                        className="flex items-center justify-between gap-2 text-slate-300"
                       >
                         <span className="truncate">
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[10px] text-slate-500">
                             [{item.date.slice(5)}]
                           </span>{' '}
                           {item.title}
                         </span>
-                        <span className="shrink-0 font-semibold text-slate-800 tabular-nums">
+                        <span className="shrink-0 font-semibold text-white tabular-nums">
                           {formatINR(item.amount)}
                         </span>
                       </li>
@@ -635,7 +637,7 @@ export function DailyView({
                 )}
 
                 {parsedQuick.unparsedLines.length > 0 && (
-                  <p className="mt-2 text-[11px] text-amber-700">
+                  <p className="mt-2 text-[11px] text-amber-300">
                     Skipped {parsedQuick.unparsedLines.length} line(s) without an amount.
                   </p>
                 )}
@@ -646,7 +648,7 @@ export function DailyView({
               type="button"
               onClick={handleQuickSubmit}
               disabled={isSaving || parsedQuick.items.length === 0}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white shadow-xs transition active:scale-[0.99] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 py-3 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(99,102,241,0.35)] transition active:scale-[0.99] disabled:opacity-50"
             >
               <Check className="h-4 w-4" />
               Add All ({parsedQuick.items.length})
@@ -658,22 +660,22 @@ export function DailyView({
       {/* Day Expenses List */}
       <section className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Expenses on this day
           </h2>
           {dayExpenses.length > 0 && (
-            <span className="text-xs font-semibold text-slate-700 tabular-nums">
+            <span className="text-xs font-semibold text-indigo-300 tabular-nums">
               {formatINR(dayTotal)}
             </span>
           )}
         </div>
 
         {dayExpenses.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-center">
-            <p className="text-sm font-medium text-slate-600">
+          <div className="rounded-2xl border border-dashed border-white/15 bg-[#11182A]/60 p-6 text-center">
+            <p className="text-sm font-medium text-slate-300">
               No expenses recorded for {formatReadableDate(selectedDate)}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Use Quick Form or Quick Paste above to add expenses in seconds.
             </p>
           </div>
@@ -687,13 +689,13 @@ export function DailyView({
                 return (
                   <div
                     key={item.id}
-                    className="space-y-2.5 rounded-2xl bg-white p-3.5 shadow-xs ring-2 ring-teal-500"
+                    className="space-y-2.5 rounded-2xl bg-[#11182A] p-3.5 ring-2 ring-indigo-500"
                   >
                     <input
                       type="text"
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/10 bg-[#090D18] px-3 py-2 text-sm text-slate-100 focus:border-indigo-400 focus:outline-none"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <input
@@ -702,13 +704,13 @@ export function DailyView({
                         step="0.01"
                         value={editAmount}
                         onChange={(e) => setEditAmount(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold tabular-nums focus:border-teal-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-[#090D18] px-3 py-2 text-sm font-semibold tabular-nums text-slate-100 focus:border-indigo-400 focus:outline-none"
                       />
                       <input
                         type="date"
                         value={editDate}
                         onChange={(e) => setEditDate(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:border-teal-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-[#090D18] px-2.5 py-2 text-xs text-slate-100 focus:border-indigo-400 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -717,10 +719,10 @@ export function DailyView({
                           key={cat}
                           type="button"
                           onClick={() => setEditCategory(cat)}
-                          className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${
                             editCategory === cat
-                              ? 'border-teal-600 bg-teal-600 text-white'
-                              : 'border-slate-200 bg-slate-50 text-slate-600'
+                              ? 'border-indigo-400 bg-indigo-500 text-white'
+                              : 'border-white/10 bg-white/5 text-slate-300'
                           }`}
                         >
                           {cat}
@@ -731,7 +733,7 @@ export function DailyView({
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600"
+                        className="flex items-center gap-1 rounded-lg bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300"
                       >
                         <X className="h-3.5 w-3.5" />
                         Cancel
@@ -739,7 +741,7 @@ export function DailyView({
                       <button
                         type="button"
                         onClick={() => saveEdit(item.id)}
-                        className="flex items-center gap-1 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white"
+                        className="flex items-center gap-1 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         <Check className="h-3.5 w-3.5" />
                         Save
@@ -752,28 +754,28 @@ export function DailyView({
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-white px-3.5 py-3 shadow-xs ring-1 ring-slate-200/80"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#11182A] px-3.5 py-3"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-slate-900">
+                    <p className="truncate text-sm font-medium text-slate-100">
                       {item.title}
                     </p>
                     <span
-                      className={`mt-1 inline-block rounded-md border px-2 py-0.5 text-[10px] font-semibold ${style.badge}`}
+                      className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${style.badge}`}
                     >
                       {item.category}
                     </span>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-base font-bold text-slate-900 tabular-nums">
+                    <span className="text-base font-bold text-white tabular-nums">
                       {formatINR(item.amount)}
                     </span>
                     <button
                       type="button"
                       onClick={() => startEdit(item)}
                       aria-label={`Edit ${item.title}`}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-slate-100"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -781,7 +783,7 @@ export function DailyView({
                       type="button"
                       onClick={() => void handleDeleteWithUndo(item)}
                       aria-label={`Delete ${item.title}`}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/15 hover:text-rose-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
