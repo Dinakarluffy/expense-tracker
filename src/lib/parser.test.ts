@@ -278,5 +278,24 @@ describe('mergeExpenseLists & CSV export', () => {
     // Dec 2026 spans rows 2..6 -> Month Total merged H2:H6 (value 953)
     expect(sheetXml).toContain('<mergeCell ref="H2:H6"/>');
     expect(sheetXml).toContain('<c r="H2" s="7"><v>953</v></c>');
+
+    // Ensure every XML part in the .xlsx has balanced opening/closing tags (no mismatched tags)
+    for (const [name, bytes] of Object.entries(unzipped)) {
+      if (!name.endsWith('.xml') && !name.endsWith('.rels')) continue;
+      const xml = strFromU8(bytes);
+      const stack: string[] = [];
+      const tagRegex = /<(\/?)([A-Za-z0-9_:-]+)(?:\s+[^<>]*?)?(\/?)>/g;
+      let match: RegExpExecArray | null;
+      while ((match = tagRegex.exec(xml)) !== null) {
+        const [, isClose, tagName, isSelfClose] = match;
+        if (isSelfClose === '/') continue;
+        if (isClose === '/') {
+          expect(stack.pop()).toBe(tagName);
+        } else {
+          stack.push(tagName);
+        }
+      }
+      expect(stack).toEqual([]);
+    }
   });
 });

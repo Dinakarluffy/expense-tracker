@@ -118,7 +118,7 @@ const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <border><left/><right/><top/><bottom/><diagonal/></border>
     <border>
       <left style="thin"><color rgb="FFCBD5E1"/></left>
-      <right style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
       <top style="thin"><color rgb="FFCBD5E1"/></top>
       <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
       <diagonal/>
