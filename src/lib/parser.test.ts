@@ -190,16 +190,18 @@ describe('mergeExpenseLists & CSV export', () => {
 
     const lines = buildExpensesCSV(items).split('\n');
     expect(lines[0]).toBe(
-      'Month,Date,Item,Category,Amount (INR),Day Total (INR),Month Total (INR)'
+      'Month,Date,Day,Item,Category,Amount (INR),Day Total (INR),Month Total (INR)'
     );
-    expect(lines[1]).toBe('November 2026,2026-11-30,Dinner,Food,150,150,150');
-    expect(lines[2]).toBe('December 2026,2026-12-04,Bus Ticket 1,Travel,40,440,938');
-    expect(lines[3]).toBe(',2026-12-04,Guest PG rent,Home,400,,');
-    expect(lines[4]).toBe(',2026-12-05,Bed Sheet,Home,449,498,');
-    expect(lines[5]).toBe(',2026-12-05,Clips,Home,49,,');
+    expect(lines[1]).toBe('November 2026,2026-11-30,Monday,Dinner,Food,150,150,150');
+    expect(lines[2]).toBe(
+      'December 2026,2026-12-04,Friday,Bus Ticket 1,Travel,40,440,938'
+    );
+    expect(lines[3]).toBe(',,,Guest PG rent,Home,400,,');
+    expect(lines[4]).toBe(',2026-12-05,Saturday,Bed Sheet,Home,449,498,');
+    expect(lines[5]).toBe(',,,Clips,Home,49,,');
   });
 
-  it('generates an XLSX workbook with vertically merged Month, Day Total, and Month Total cells', () => {
+  it('generates an XLSX workbook with vertically merged Month, Date, Day, Day Total, and Month Total cells', () => {
     const items: Expense[] = [
       {
         id: '1',
@@ -259,14 +261,22 @@ describe('mergeExpenseLists & CSV export', () => {
     // Column A (Month) merged across rows 2..6 showing December 2026
     expect(sheetXml).toContain('<mergeCell ref="A2:A6"/>');
     expect(sheetXml).toContain('<c r="A2" t="inlineStr" s="9"><is><t>December 2026</t></is></c>');
-    // Dec 4 spans rows 2..4 -> Day Total merged F2:F4 (value 455)
-    expect(sheetXml).toContain('<mergeCell ref="F2:F4"/>');
-    expect(sheetXml).toContain('<c r="F2" s="5"><v>455</v></c>');
-    // Dec 5 spans rows 5..6 -> Day Total merged F5:F6 (value 498)
-    expect(sheetXml).toContain('<mergeCell ref="F5:F6"/>');
-    expect(sheetXml).toContain('<c r="F5" s="5"><v>498</v></c>');
-    // Dec 2026 spans rows 2..6 -> Month Total merged G2:G6 (value 953)
-    expect(sheetXml).toContain('<mergeCell ref="G2:G6"/>');
-    expect(sheetXml).toContain('<c r="G2" s="7"><v>953</v></c>');
+    // Dec 4 spans rows 2..4 -> Date (B2:B4), Day (C2:C4), Day Total (G2:G4 = 455)
+    expect(sheetXml).toContain('<mergeCell ref="B2:B4"/>');
+    expect(sheetXml).toContain('<mergeCell ref="C2:C4"/>');
+    expect(sheetXml).toContain('<c r="B2" t="inlineStr" s="10"><is><t>04-12-2026</t></is></c>');
+    expect(sheetXml).toContain('<c r="C2" t="inlineStr" s="10"><is><t>Friday</t></is></c>');
+    expect(sheetXml).toContain('<mergeCell ref="G2:G4"/>');
+    expect(sheetXml).toContain('<c r="G2" s="5"><v>455</v></c>');
+    // Dec 5 spans rows 5..6 -> Date (B5:B6), Day (C5:C6), Day Total (G5:G6 = 498)
+    expect(sheetXml).toContain('<mergeCell ref="B5:B6"/>');
+    expect(sheetXml).toContain('<mergeCell ref="C5:C6"/>');
+    expect(sheetXml).toContain('<c r="B5" t="inlineStr" s="10"><is><t>05-12-2026</t></is></c>');
+    expect(sheetXml).toContain('<c r="C5" t="inlineStr" s="10"><is><t>Saturday</t></is></c>');
+    expect(sheetXml).toContain('<mergeCell ref="G5:G6"/>');
+    expect(sheetXml).toContain('<c r="G5" s="5"><v>498</v></c>');
+    // Dec 2026 spans rows 2..6 -> Month Total merged H2:H6 (value 953)
+    expect(sheetXml).toContain('<mergeCell ref="H2:H6"/>');
+    expect(sheetXml).toContain('<c r="H2" s="7"><v>953</v></c>');
   });
 });

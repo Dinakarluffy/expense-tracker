@@ -1,6 +1,6 @@
 import { strToU8, zipSync } from 'fflate';
 import { Expense } from '../types';
-import { formatMonthLabel } from './dateUtils';
+import { formatMonthLabel, formatWeekday } from './dateUtils';
 
 function escapeXml(text: string): string {
   // Strip XML 1.0 invalid control characters before escaping entities
@@ -74,7 +74,7 @@ const CONTENT_TYPES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-package.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
   <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
   <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
 </Types>`;
@@ -106,18 +106,19 @@ const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF0F766E"/></font>
     <font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF0F172A"/></font>
   </fonts>
-  <fills count="5">
+  <fills count="6">
     <fill><patternFill patternType="none"/></fill>
     <fill><patternFill patternType="gray125"/></fill>
     <fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/></patternFill></fill>
     <fill><patternFill patternType="solid"><fgColor rgb="FFF0FDFA"/></patternFill></fill>
     <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>
   </fills>
   <borders count="2">
     <border><left/><right/><top/><bottom/><diagonal/></border>
     <border>
       <left style="thin"><color rgb="FFCBD5E1"/></left>
-      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <right style="thin"><color rgb="FFCBD5E1"/></left>
       <top style="thin"><color rgb="FFCBD5E1"/></top>
       <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
       <diagonal/>
@@ -126,7 +127,7 @@ const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   <cellStyleXfs count="1">
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
   </cellStyleXfs>
-  <cellXfs count="10">
+  <cellXfs count="11">
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
     <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
@@ -137,6 +138,7 @@ const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <xf numFmtId="3" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="4" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
   </cellXfs>
   <cellStyles count="1">
     <cellStyle name="Normal" xfId="0" builtinId="0"/>
@@ -144,7 +146,7 @@ const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </styleSheet>`;
 
 /**
- * Generates a real .xlsx Excel workbook with vertically merged Month,
+ * Generates a real .xlsx Excel workbook with vertically merged Month, Date, Day,
  * Day Total (INR), and Month Total (INR) columns across contiguous day/month rows.
  */
 export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
@@ -155,7 +157,7 @@ export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
   const dayGroups = buildContiguousGroups(active, (e) => e.date);
   const monthGroups = buildContiguousGroups(active, (e) => e.date.slice(0, 7));
 
-  // Track which style index each row uses for F (day total) & G (month total) so merged border stays uniform
+  // Track which style index each row uses for G (day total) & H (month total) so merged border stays uniform
   const rowDayStyle = new Map<number, number>();
   const rowMonthStyle = new Map<number, number>();
   const merges: string[] = [];
@@ -166,7 +168,9 @@ export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
       rowDayStyle.set(r, style);
     }
     if (group.endRow > group.startRow) {
-      merges.push(`F${group.startRow}:F${group.endRow}`);
+      merges.push(`B${group.startRow}:B${group.endRow}`);
+      merges.push(`C${group.startRow}:C${group.endRow}`);
+      merges.push(`G${group.startRow}:G${group.endRow}`);
     }
   }
 
@@ -177,7 +181,7 @@ export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
     }
     if (group.endRow > group.startRow) {
       merges.push(`A${group.startRow}:A${group.endRow}`);
-      merges.push(`G${group.startRow}:G${group.endRow}`);
+      merges.push(`H${group.startRow}:H${group.endRow}`);
     }
   }
 
@@ -191,11 +195,12 @@ export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
   const headerCells = [
     inlineStrCell('A1', 'Month', 1),
     inlineStrCell('B1', 'Date', 1),
-    inlineStrCell('C1', 'Item', 1),
-    inlineStrCell('D1', 'Category', 1),
-    inlineStrCell('E1', 'Amount (INR)', 1),
-    inlineStrCell('F1', 'Day Total (INR)', 1),
-    inlineStrCell('G1', 'Month Total (INR)', 1),
+    inlineStrCell('C1', 'Day', 1),
+    inlineStrCell('D1', 'Item', 1),
+    inlineStrCell('E1', 'Category', 1),
+    inlineStrCell('F1', 'Amount (INR)', 1),
+    inlineStrCell('G1', 'Day Total (INR)', 1),
+    inlineStrCell('H1', 'Month Total (INR)', 1),
   ].join('');
 
   const xmlRows: string[] = [`<row r="1" ht="24" customHeight="1">${headerCells}</row>`];
@@ -213,16 +218,21 @@ export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
       monthGroup
         ? inlineStrCell(`A${rowNum}`, formatMonthLabel(monthKey), 9)
         : emptyStyledCell(`A${rowNum}`, 9),
-      inlineStrCell(`B${rowNum}`, formatDisplayDate(item.date), 2),
-      inlineStrCell(`C${rowNum}`, item.title, 2),
-      inlineStrCell(`D${rowNum}`, item.category, 2),
-      numberCell(`E${rowNum}`, item.amount, amountStyle),
       dayGroup
-        ? numberCell(`F${rowNum}`, dayGroup.total, dayStyle)
-        : emptyStyledCell(`F${rowNum}`, dayStyle),
+        ? inlineStrCell(`B${rowNum}`, formatDisplayDate(item.date), 10)
+        : emptyStyledCell(`B${rowNum}`, 10),
+      dayGroup
+        ? inlineStrCell(`C${rowNum}`, formatWeekday(item.date), 10)
+        : emptyStyledCell(`C${rowNum}`, 10),
+      inlineStrCell(`D${rowNum}`, item.title, 2),
+      inlineStrCell(`E${rowNum}`, item.category, 2),
+      numberCell(`F${rowNum}`, item.amount, amountStyle),
+      dayGroup
+        ? numberCell(`G${rowNum}`, dayGroup.total, dayStyle)
+        : emptyStyledCell(`G${rowNum}`, dayStyle),
       monthGroup
-        ? numberCell(`G${rowNum}`, monthGroup.total, monthTotalStyle)
-        : emptyStyledCell(`G${rowNum}`, monthTotalStyle),
+        ? numberCell(`H${rowNum}`, monthGroup.total, monthTotalStyle)
+        : emptyStyledCell(`H${rowNum}`, monthTotalStyle),
     ].join('');
 
     xmlRows.push(`<row r="${rowNum}" ht="20" customHeight="1">${cells}</row>`);
@@ -240,11 +250,12 @@ export function buildExpensesXLSX(expenses: Expense[]): Uint8Array {
   <cols>
     <col min="1" max="1" width="18" customWidth="1"/>
     <col min="2" max="2" width="14" customWidth="1"/>
-    <col min="3" max="3" width="${maxItemLength}" customWidth="1"/>
-    <col min="4" max="4" width="14" customWidth="1"/>
-    <col min="5" max="5" width="16" customWidth="1"/>
-    <col min="6" max="6" width="18" customWidth="1"/>
-    <col min="7" max="7" width="20" customWidth="1"/>
+    <col min="3" max="3" width="13" customWidth="1"/>
+    <col min="4" max="4" width="${maxItemLength}" customWidth="1"/>
+    <col min="5" max="5" width="14" customWidth="1"/>
+    <col min="6" max="6" width="16" customWidth="1"/>
+    <col min="7" max="7" width="18" customWidth="1"/>
+    <col min="8" max="8" width="20" customWidth="1"/>
   </cols>
   <sheetData>${xmlRows.join('')}</sheetData>
   ${mergeCellsXml}

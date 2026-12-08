@@ -1,5 +1,5 @@
 import { Expense } from '../types';
-import { formatMonthLabel } from './dateUtils';
+import { formatMonthLabel, formatWeekday } from './dateUtils';
 import { guessCategory } from './parser';
 import { generateId } from './db';
 
@@ -35,6 +35,7 @@ export function buildExpensesCSV(expenses: Expense[]): string {
   const header = [
     'Month',
     'Date',
+    'Day',
     'Item',
     'Category',
     'Amount (INR)',
@@ -45,8 +46,11 @@ export function buildExpensesCSV(expenses: Expense[]): string {
   const rows = active.map((e) => {
     const monthKey = e.date.slice(0, 7);
     const isFirstOfMonth = !seenMonths.has(monthKey);
+    const isFirstOfDay = !seenDays.has(e.date);
     const monthLabelCell = isFirstOfMonth ? csvCell(formatMonthLabel(monthKey)) : '';
-    const dayCell = !seenDays.has(e.date)
+    const dateCell = isFirstOfDay ? csvCell(e.date) : '';
+    const dayNameCell = isFirstOfDay ? csvCell(formatWeekday(e.date)) : '';
+    const dayCell = isFirstOfDay
       ? csvCell(roundINR(dayTotals.get(e.date) ?? 0))
       : '';
     const monthTotalCell = isFirstOfMonth
@@ -58,7 +62,8 @@ export function buildExpensesCSV(expenses: Expense[]): string {
 
     return [
       monthLabelCell,
-      csvCell(e.date),
+      dateCell,
+      dayNameCell,
       csvCell(e.title),
       csvCell(e.category),
       csvCell(e.amount),

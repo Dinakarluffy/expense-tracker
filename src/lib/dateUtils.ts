@@ -67,6 +67,12 @@ export function formatMonthLabel(monthKey: string): string {
   });
 }
 
+export function formatWeekday(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString('en-IN', { weekday: 'long' });
+}
+
 export function formatINR(amount: number): string {
   const hasDecimals = Math.abs(amount % 1) > 0.001;
   return new Intl.NumberFormat('en-IN', {

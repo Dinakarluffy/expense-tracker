@@ -55,8 +55,8 @@ A fast, personal, mobile-first **Expense Tracker PWA** designed primarily for An
   - **Gist Recovery:** Even if local storage is wiped and the token expires/is renewed, pasting a new `gist`-scoped token runs `findExistingGist()` (searches first 50 Gists for `spendlog-expenses.json`) and restores all synced expenses.
   - Skips unnecessary `PATCH` calls when local and remote sorted lists already match.
 - **Manual Export / Restore (`src/lib/xlsxExport.ts`, `src/lib/exportUtils.ts`):**
-  - **Excel Export (`.xlsx`):** Native OOXML workbook (`fflate`) with columns `Month`, `Date`, `Item`, `Category`, `Amount (INR)`, `Day Total (INR)`, `Month Total (INR)`. Vertically merges & centers `Month` and `Month Total (INR)` per month and `Day Total (INR)` per day, uses clean `#,##0` / `#,##0.00` formatting (no trailing dots), borders, and auto-fitted column widths.
-  - **CSV Export** (`spendlog-expenses-YYYY-MM-DD.csv`) excluding soft-deleted items, with `Month`, `Day Total (INR)`, and `Month Total (INR)` columns shown once per day/month.
+  - **Excel Export (`.xlsx`):** Native OOXML workbook (`fflate`) with columns `Month`, `Date`, `Day`, `Item`, `Category`, `Amount (INR)`, `Day Total (INR)`, `Month Total (INR)`. Vertically merges & centers `Month` and `Month Total (INR)` per month, and `Date`, `Day`, and `Day Total (INR)` per day, using clean `#,##0` / `#,##0.00` formatting, borders, and auto-fitted column widths.
+  - **CSV Export** (`spendlog-expenses-YYYY-MM-DD.csv`) excluding soft-deleted items, with `Month`, `Date`, `Day`, `Day Total (INR)`, and `Month Total (INR)` shown once per day/month.
   - **JSON Backup & Restore** (merges imported entries safely via `mergeExpenseLists`).
 
 ---
